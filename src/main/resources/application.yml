@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rate-limiter
+
+# Rate Limiter Configuration
+rate-limiter:
+  strategies:
+    token-bucket:
+      capacity: 100
+      refill-rate: 10  # tokens per second
+    sliding-window:
+      max-requests: 100
+      window-size-seconds: 60
+    fixed-window:
+      max-requests: 50
+      window-size-seconds: 60
+
+# Logging
+logging:
+  level:
+    com.example.ratelimiter: DEBUG
+    root: INFO
+
+# Actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
